@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 John Beimfohr. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choice board: choices that change a story</title>
+<style>
+  :root { --bg:#f4f7f2; --ink:#1d2a22; --card:#fff; --line:#d5e0d4; --accent:#2f6b4f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Trebuchet MS", sans-serif; background: var(--bg); color: var(--ink); }
+  header, main { width: min(1080px, calc(100% - 28px)); margin: 0 auto; }
+  header { padding: 24px 0 8px; }
+  h1 { margin:0; font-size: clamp(1.7rem, 4vw, 2.6rem); }
+  .goal { background:#e7f2eb; border-radius: 14px; padding: 12px 14px; }
+  .board { display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+  .path { background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 14px; text-align:left; cursor:pointer; font: inherit; color: inherit; }
+  .path.on { outline: 3px solid var(--accent); }
+  .path h2 { margin: 0 0 6px; font-size: 1.15rem; }
+  section.panel { background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+  ol, ul { padding-left: 1.2rem; }
+  pre { white-space: pre-wrap; background:#eef4ef; padding: 12px; border-radius: 10px; }
+  .story { background:#f7faf6; padding: 12px; border-radius: 10px; }
+  @media (max-width: 760px) { .board { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Show how choices change the story</h1>
+    <p class="goal"><strong>Learning goal:</strong> Explain how two characters’ choices change the outcome of a story, using evidence from the text.<br>
+    <strong>Evidence every path must show:</strong> two choices, what happened because of each choice, and a quoted line or specific detail from the story for each one.<br>
+    <strong>Who this is for:</strong> middle-school readers. Time: one class period after reading. Fixed: the goal, the evidence, and the checklist. You choose the path.</p>
+  </header>
+  <main>
+    <section class="panel">
+      <h2>The story</h2>
+      <div class="story">
+        <p><strong>The Last Lantern</strong> (invented)</p>
+        <p>Mina found the town’s last lantern in the boathouse. If she kept it, her family’s stall would stay lit for the night market. If she carried it up the hill, the lost ferry could see the dock. Her brother Tomas wanted to hide the lantern so no one could take it. Mina chose the hill. Tomas chose to follow her and shout to the ferry instead of hiding. The ferry turned toward the light. The stall went dark, and the family sold by moonlight, but every passenger got home.</p>
+      </div>
+      <p>First step: read the story once. Then pick one path below. Every path uses the same checklist.</p>
+    </section>
+
+    <div class="board" id="board">
+      <button class="path" data-path="write" type="button">
+        <h2>Write it</h2>
+        <p>Write two short paragraphs. You need paper or a text box. No printer required.</p>
+      </button>
+      <button class="path" data-path="map" type="button">
+        <h2>Map it</h2>
+        <p>Draw a choice-to-outcome map. You can use paper or the boxes on this page.</p>
+      </button>
+      <button class="path" data-path="talk" type="button">
+        <h2>Say it</h2>
+        <p>Explain out loud to a partner or into a recording on this device. If you cannot record, use the talk notes box.</p>
+      </button>
+      <button class="path" data-path="scene" type="button">
+        <h2>Rewrite one choice</h2>
+        <p>Write what the ending would be if one character chose differently, then explain the real ending with evidence.</p>
+      </button>
+    </div>
+
+    <section class="panel" id="detail">
+      <h2>Pick a path to see the steps</h2>
+      <p>Each path asks for the same evidence. The format changes. The thinking does not.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Same checklist for every path</h2>
+      <ul>
+        <li>I named two characters.</li>
+        <li>I named one choice each character made.</li>
+        <li>I said what changed in the story because of each choice.</li>
+        <li>I used a quote or a specific detail from the story for each choice.</li>
+        <li>A reader can follow my explanation without asking me what I meant.</li>
+      </ul>
+      <h3>Hurdles</h3>
+      <ul>
+        <li>No path needs a camera, a printer, or paid software.</li>
+        <li>If speaking aloud is a barrier, the talk path can be written talk notes.</li>
+        <li>If drawing is a barrier, the map can be a labeled list of boxes.</li>
+        <li>The story is on this page, so nobody needs a separate book at home.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Work on this page</h2>
+      <label>Your response<br><textarea id="work" rows="7" style="width:100%; font: inherit;"></textarea></label>
+      <p id="checkMsg">Use the checklist before you stop. This page does not grade the work.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Reusable assistant instructions</h2>
+      <pre>You help me build a choice board where every path leads to the same learning goal. Use only invented, public, or de-identified material. If I share student names or private details, stop and ask me to remove them.
+
+Stage 1: Ask for the audience, subject, learning goal, the evidence that would show the goal was met, time, and what must stay fixed. Wait.
+
+Stage 2: Propose three to five paths that change the format, not the thinking. For each path, name the first step, the materials, and a low-tech option. Reject a path that can be finished without showing the goal.
+
+Stage 3: Write one shared checklist in plain student language, a short hurdle check, and the board directions. Every path must be judgeable with that same checklist and take comparable effort.
+
+Do not add extra goals, bonus paths, or a different standard for one format.</pre>
+    </section>
+  </main>
+<script>
+  const paths = {
+    write: {
+      title: "Write it",
+      steps: [
+        "Name Mina and Tomas.",
+        "Write Mina’s choice and what changed because of it. Add a detail from the story.",
+        "Write Tomas’s choice and what changed because of it. Add a detail from the story.",
+        "Read the checklist."
+      ]
+    },
+    map: {
+      title: "Map it",
+      steps: [
+        "Make two boxes, one for Mina and one for Tomas.",
+        "In each box, write the choice, the outcome, and a story detail.",
+        "Draw an arrow from each choice to its outcome.",
+        "Read the checklist."
+      ]
+    },
+    talk: {
+      title: "Say it",
+      steps: [
+        "Say the two characters’ names.",
+        "Say each choice, each outcome, and one story detail.",
+        "If you do not want to speak aloud, type the same points in the work box.",
+        "Read the checklist."
+      ]
+    },
+    scene: {
+      title: "Rewrite one choice",
+      steps: [
+        "Pick Mina or Tomas and write a different choice.",
+        "Write a short new ending that follows from that choice.",
+        "Then explain the real ending: the two real choices, the outcomes, and story details.",
+        "Read the checklist. The rewrite alone does not finish the path."
+      ]
+    }
+  };
+  document.getElementById("board").onclick = (e) => {
+    const btn = e.target.closest(".path");
+    if (!btn) return;
+    document.querySelectorAll(".path").forEach(b => b.classList.toggle("on", b === btn));
+    const p = paths[btn.dataset.path];
+    document.getElementById("detail").innerHTML = "<h2>" + p.title + "</h2><ol>" + p.steps.map(s => "<li>" + s + "</li>").join("") + "</ol>";
+  };
+</script>
+</body>
+</html>
